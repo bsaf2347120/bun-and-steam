@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bun & Steam</title>
+<meta name="description" content="Chicken hot dogs and momos cooked to order and delivered hot all over Karachi. Order online, build your own, and confirm on WhatsApp.">
 <meta name="claude:search" content="Bun &amp; Steam is a hot dog and momo delivery store website with a menu, cart, checkout and order tracker. Visitors can build their own hot dog or momo plate and watch toppings land on a live illustrated preview, with a taste profile that changes as they add toppings. It looks like a bold, illustrated food-delivery storefront in ketchup red and mustard yellow, similar to a restaurant ordering site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -490,7 +491,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--red);min-height:44px;bac
  <div class="big">Order received!</div>
  <div class="id" id="did"></div>
  <p id="dtext"></p>
- <div class="acts"><a class="btn red" id="dwa" target="_blank" rel="noopener">Confirm on WhatsApp</a><a class="btn alt" href="#track">Track order</a></div>
+ <div class="acts"><a class="btn red" id="dwa" href="https://wa.me/923358142291" target="_blank" rel="noopener">Confirm on WhatsApp</a><a class="btn alt" href="#track">Track order</a></div>
  <p class="hint" style="color:var(--mute);font-size:14px;margin-top:18px">This store is a prototype. Orders are kept in this browser only and nothing is sent until you press Confirm on WhatsApp.</p>
 </div>
 </section>
@@ -590,6 +591,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--red);min-height:44px;bac
  <details><summary>How can I pay?</summary><p>Cash on delivery, or a JazzCash, Easypaisa or Raast transfer. Card payments come after our pilot.</p></details>
  <details><summary>Why do you confirm cash orders on WhatsApp?</summary><p>Hot food can't be resold, so we confirm each cash order with a quick message before we start cooking.</p></details>
  <details><summary>How does the Office Box work?</summary><p>It feeds four: two classic and two cheese hot dogs, 12 momos and 4 dips for Rs 2,499 with free delivery. Pre-order by 11 am; we make up to five a day.</p></details>
+ <details><summary>Can I cancel my order?</summary><p>Yes, for free, until we start cooking: just tell us on WhatsApp before we confirm your order. Once your food is cooking we cannot cancel it, because hot food cannot be resold. Prepaid orders cancelled in time are refunded in full.</p></details>
  <details><summary>What does "sold out today" mean?</summary><p>We cook a set number of each item a day so quality stays high. When we hit it, the item shows as sold out until tomorrow.</p></details>
 </div>
 </section>
@@ -1172,6 +1174,7 @@ $('#rtext').addEventListener('input',rlink);$('#rform').addEventListener('submit
 /* ---------- routing ---------- */
 const views=$$('[data-view]');
 function route(){const h=location.hash.slice(1)||'home';const v=views.find(x=>x.dataset.view===h)||views[0];
+ {const T={home:'Hot dogs and momos delivered in Karachi',menu:'Menu',build:'Build your own',match:'Craving Matcher',cart:'Cart and checkout',done:'Order received',track:'Track your order',areas:'Delivery areas',about:'About us',faq:'FAQ and policies'};const k=v.dataset.view;document.title=k==='home'?'Bun & Steam · '+T.home:T[k]+' · Bun & Steam';}
  views.forEach(x=>x.hidden=x!==v);window.scrollTo(0,0);clearInterval(demoT);
  $$('nav.main a,.bbar a').forEach(a=>a.getAttribute('href')==='#'+v.dataset.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#mainnav').classList.remove('open');$('#navb').setAttribute('aria-expanded','false');
